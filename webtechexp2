@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile Phone Listing Site</title>
+    <!-- You would link your CSS file here -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Mobile Phone Listings</h1>
+        <nav>
+            <ul>
+                <li><a href="#browse">Browse Phones</a></li>
+                <li><a href="#list-phone">List Your Phone</a></li>
+                <li><a href="#contact">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="browse">
+            <h2>Available Phones</h2>
+            <div class="phone-listings">
+                <!-- Example Phone Listing -->
+                <article class="phone-item">
+                    <h3>iPhone 15 Pro Max</h3>
+                    <p><strong>Condition:</strong> Excellent</p>
+                    <p><strong>Price:</strong> ₹100000</p>
+                    <img src="https://m.media-amazon.com/images/I/81Os1SDWpcL._UF1000,1000_QL80_.jpg" alt="iPhone 15 Pro Max" width="300" height="200">
+                    <p><strong>Description:</strong> Barely used iPhone 15 Pro Max, 256GB, Space Black. Comes with original box and accessories. No scratches or dents. Battery health at 98%.</p>
+                    <button>View Details</button>
+                    <!-- Add more details or a link to a dedicated product page -->
+                </article>
+
+                <article class="phone-item">
+                    <h3>Samsung Galaxy S24 Ultra</h3>
+                    <p><strong>Condition:</strong> Good</p>
+                    <p><strong>Price:</strong> ₹75000</p>
+                    <img src="https://m.media-amazon.com/images/I/71CXhVhpM0L._UF1000,1000_QL80_.jpg" alt="Samsung Galaxy S24 Ultra" width="300" height="200">
+                    <p><strong>Description:</strong> A well-maintained Samsung Galaxy S24 Ultra with minor wear and tear. 512GB storage. Perfect for a new user looking for a high-end Android experience.</p>
+                    <button>View Details</button>
+                </article>
+
+                <!-- Add more phone listings here -->
+
+            </div>
+        </section>
+
+        <section id="list-phone">
+            <h2>List Your Mobile Phone for Sale</h2>
+            <form action="submit_listing.php" method="POST" enctype="multipart/form-data">
+                <fieldset>
+                    <legend>Phone Details</legend>
+
+                    <label for="brand">Brand:</label>
+                    <input type="text" id="brand" name="brand" placeholder="e.g., Apple, Samsung" required>
+
+                    <label for="model">Model:</label>
+                    <input type="text" id="model" name="model" placeholder="e.g., iPhone 15 Pro Max" required>
+
+                    <label for="condition">Condition:</label>
+                    <select id="condition" name="condition">
+                        <option value="new">New</option>
+                        <option value="excellent">Excellent</option>
+                        <option value="good">Good</option>
+                        <option value="fair">Fair</option>
+                        <option value="poor">Poor</option>
+                    </select>
+
+                    <label for="storage">Storage Capacity (GB):</label>
+                    <input type="number" id="storage" name="storage" min="8" step="8" placeholder="e.g., 256" required>
+
+                    <label for="color">Color:</label>
+                    <input type="text" id="color" name="color" placeholder="e.g., Black, White">
+
+                    <label for="price">Price ($):</label>
+                    <input type="number" id="price" name="price" min="0" step="10" placeholder="e.g., 999" required>
+
+                    <label for="description">Description:</label>
+                    <textarea id="description" name="description" rows="5" placeholder="Provide a detailed description of your phone..."></textarea>
+
+                    <label for="images">Upload Images:</label>
+                    <input type="file" id="images" name="images[]" accept="image/*" multiple>
+
+                    <p>You can include a clickable phone number link like: <a href="tel:+1234567890">+1 (234) 567-890</a></p>
+
+                    <label for="contact-email">Contact Email:</label>
+                    <input type="email" id="contact-email" name="contact_email" placeholder="your.email@example.com" autocomplete="email">
+
+                    <label for="website">Personal Website (Optional):</label>
+                    <input type="url" id="website" name="website" placeholder="https://yourwebsite.com">
+
+                </fieldset>
+
+                <input type="submit" value="Submit Listing">
+            </form>
+        </section>
+
+        <section id="contact">
+            <h2>Contact Us</h2>
+            <p>Have questions about a listing or want to report an issue?</p>
+            <form action="contact.php" method="POST">
+                <label for="name">Your Name:</label>
+                <input type="text" id="name" name="name" required>
+
+                <label for="email">Your Email:</label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="message">Message:</label>
+                <textarea id="message" name="message" rows="5" required></textarea>
+
+                <input type="submit" value="Send Message">
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Mobile Phone Listing Site</p>
+    </footer>
+
+</body>
+</html>
